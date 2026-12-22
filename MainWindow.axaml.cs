@@ -23,6 +23,7 @@ public partial class MainWindow : Window
 {
     private readonly SettingsService _settings;
     private readonly SteamService _steamService;
+    private readonly RustConfigService _rustConfig;
     private readonly TrackerService _trackerService;
 
 
@@ -62,6 +63,7 @@ public partial class MainWindow : Window
     {
         _settings = new SettingsService();
         _steamService = new SteamService();
+        _rustConfig = new RustConfigService(_steamService);
         _trackerService = new TrackerService(_steamService);
         _updateService = new UpdateService();
 
@@ -448,13 +450,13 @@ public partial class MainWindow : Window
         UserControl page = pageName switch
         {
             "home" => new Views.HomePage(NavigateTo),
-            "graphics" => new Views.GraphicsPage(),
+            "graphics" => new Views.GraphicsPage(_settings, _rustConfig),
             "binds" => new Views.BindsPage(),
             "helpers" => new Views.HelpersPage(),
             "crosshair" => new Views.CrosshairPage(_settings, _overlayWindow, _overlayDispatcher),
             "tracker" => new Views.TrackerPage(_trackerService, _settings),
             "settings" => new Views.SettingsPage(_settings, _currentTheme, ApplyTheme, ResetAll, _updateService),
-            _ => new Views.GraphicsPage()
+            _ => new Views.GraphicsPage(_settings, _rustConfig)
         };
         content.Content = page;
         SetStatus($"Page: {pageName}");

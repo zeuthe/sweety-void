@@ -15,6 +15,8 @@ namespace VoidUI.Models
 
         public ThemeSettings CustomTheme { get; set; } = new();
 
+        public GraphicsSettings Graphics { get; set; } = new();
+
         public string Theme { get; set; } = "black";
 
 
@@ -47,5 +49,12 @@ namespace VoidUI.Models
     {
         public string Name { get; set; } = "";
         public string UrlTemplate { get; set; } = "";
+    }
+
+    public class GraphicsSettings
+    {
+        public Dictionary<string, string> Quality { get; set; } = new();
+        public Dictionary<string, bool> Tweaks { get; set; } = new();
+        public Dictionary<string, double> Sliders { get; set; } = new();
     }
 }

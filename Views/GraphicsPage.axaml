@@ -2,15 +2,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="VoidUI.Views.GraphicsPage"
              HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-    <Grid>
-        <Border>
-            <Border.Effect>
-                <BlurEffect Radius="18"/>
-            </Border.Effect>
-        <Grid ColumnDefinitions="*,Auto" RowDefinitions="*">
+    <Grid ColumnDefinitions="*,Auto" RowDefinitions="*">
 
-        <!-- Left: scrollable settings -->
-        <ScrollViewer Grid.Column="0" Grid.Row="0" Background="Transparent" Padding="24,20">
+        <!-- Left: scrollable settings + fixed action row -->
+        <Grid Grid.Column="0" Grid.Row="0" RowDefinitions="*,Auto">
+        <ScrollViewer Grid.Row="0" Background="Transparent" Padding="24,20">
             <StackPanel Spacing="20" MaxWidth="700">
 
                 <!-- Page header -->
@@ -88,8 +84,8 @@
                         </StackPanel>
                         <StackPanel Spacing="10">
                             <StackPanel Spacing="2">
-                                <TextBlock Text="Water Reflections" Classes="field-label"/>
-                                <TextBlock Text="Water surface rendering and reflections" Classes="field-desc"/>
+                                <TextBlock Text="Water Quality" Classes="field-label"/>
+                                <TextBlock Text="Water surface rendering quality" Classes="field-desc"/>
                             </StackPanel>
                             <StackPanel Name="WaterGroup" Orientation="Horizontal" Spacing="4"/>
                         </StackPanel>
@@ -127,22 +123,22 @@
                             </StackPanel>
                             <StackPanel Spacing="4">
                                 <Grid ColumnDefinitions="*,Auto">
-                                    <TextBlock Text="Contrast" Classes="field-label"/>
-                                    <TextBlock Name="ContrastVal" Text="100%" FontSize="11" FontWeight="600"
+                                    <TextBlock Text="Draw Distance" Classes="field-label"/>
+                                    <TextBlock Name="ContrastVal" Text="1250m" FontSize="11" FontWeight="600"
                                                Foreground="{StaticResource AccentDefault}" HorizontalAlignment="Right"/>
                                 </Grid>
-                                <TextBlock Text="Difference between light and dark areas" Classes="field-desc"/>
-                                <Slider Name="ContrastSlider" Minimum="50" Maximum="150" Value="100"
+                                <TextBlock Text="How far the world is drawn" Classes="field-desc"/>
+                                <Slider Name="ContrastSlider" Minimum="500" Maximum="3000" Value="1250"
                                         HorizontalAlignment="Stretch"/>
                             </StackPanel>
                             <StackPanel Spacing="4">
                                 <Grid ColumnDefinitions="*,Auto">
-                                    <TextBlock Text="Saturation" Classes="field-label"/>
-                                    <TextBlock Name="SaturationVal" Text="100%" FontSize="11" FontWeight="600"
+                                    <TextBlock Text="FPS Limit" Classes="field-label"/>
+                                    <TextBlock Name="SaturationVal" Text="80 fps" FontSize="11" FontWeight="600"
                                                Foreground="{StaticResource AccentDefault}" HorizontalAlignment="Right"/>
                                 </Grid>
-                                <TextBlock Text="Color intensity and vividness" Classes="field-desc"/>
-                                <Slider Name="SaturationSlider" Minimum="0" Maximum="200" Value="100"
+                                <TextBlock Text="Frame rate cap" Classes="field-desc"/>
+                                <Slider Name="SaturationSlider" Minimum="30" Maximum="240" Value="80"
                                         HorizontalAlignment="Stretch"/>
                             </StackPanel>
                             <StackPanel Spacing="4">
@@ -158,11 +154,11 @@
                             <StackPanel Spacing="4">
                                 <Grid ColumnDefinitions="*,Auto">
                                     <TextBlock Text="Render Scale" Classes="field-label"/>
-                                    <TextBlock Name="RenderScaleVal" Text="100%" FontSize="11" FontWeight="600"
+                                    <TextBlock Name="RenderScaleVal" Text="86%" FontSize="11" FontWeight="600"
                                                Foreground="{StaticResource AccentDefault}" HorizontalAlignment="Right"/>
                                 </Grid>
                                 <TextBlock Text="Internal rendering resolution scale" Classes="field-desc"/>
-                                <Slider Name="RenderScaleSlider" Minimum="50" Maximum="200" Value="100"
+                                <Slider Name="RenderScaleSlider" Minimum="50" Maximum="200" Value="86"
                                         HorizontalAlignment="Stretch"/>
                             </StackPanel>
                         </StackPanel>
@@ -186,12 +182,16 @@
                     </StackPanel>
                 </Border>
 
-                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,24">
-                    <Button Classes="action" Name="SaveBtn" Content="Save Settings"/>
-                    <Button Classes="ghost" Name="RestoreBtn" Content="Restore Backup"/>
-                </StackPanel>
             </StackPanel>
         </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="24,0,24,20">
+            <Button Classes="action" Name="SaveBtn" Content="Save Settings"/>
+            <Button Classes="ghost" Name="RestoreBtn" Content="Restore Backup"/>
+            <TextBlock Name="GraphicsMsg" Text="" IsVisible="False" FontSize="11" Margin="8,0,0,0"
+                       VerticalAlignment="Center" Foreground="{StaticResource GreenDefault}"/>
+        </StackPanel>
+        </Grid>
 
         <!-- Right: fixed preview panel — full height -->
         <Border Grid.Column="1" Grid.Row="0" Width="300" Background="{StaticResource SurfaceLow}"
@@ -212,22 +212,5 @@
             </Grid>
         </Border>
 
-    </Grid>
-        </Border>
-
-        <!-- Overlay: COMING SOON -->
-        <Grid Background="#9a0b0b0e" IsHitTestVisible="True">
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
-                <Border Background="#111114" BorderBrush="#2a2a34" BorderThickness="1"
-                        CornerRadius="14" Padding="28">
-                    <StackPanel Spacing="6">
-                        <TextBlock Text="COMING SOON" FontSize="18" FontWeight="800"
-                                   Foreground="#7c5cfc" HorizontalAlignment="Center"/>
-                        <TextBlock Text="This page is under construction" FontSize="11"
-                                   Foreground="#5c5c66" HorizontalAlignment="Center"/>
-                    </StackPanel>
-                </Border>
-            </StackPanel>
-        </Grid>
     </Grid>
 </UserControl>
